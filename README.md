@@ -41,5 +41,5 @@ Python, FastAPI, pytest, Docker, LLM API (to be decided).
 pip install openai python-dotenv
 
 ## Testing
-For check in testing
+For check in testing:
 python app/grader.py
