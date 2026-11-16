@@ -3,9 +3,9 @@
   "title": "Short Answer 1: Stacks and Queues",
   "type": "short_answer",
   "question": "Explain the difference between a stack and a queue what process are elements added and or removed from then, and give one real-world use for each as well as the Big O notation if implemented.Also please just write a brief text on how each is implemented in python",
-  "reference_answer": "A stack is LIFO (last in, first out): the most recently added item is removed first. A queue is FIFO (first in, first out): the earliest added item is removed first. To declare a stack you would just declare an array such as stack=[] and to declare a queue we could use a deque such as queue=deque() Stack example: the undo feature in a text editor. Queue example: jobs waiting to be printed by a printer.",
+  "reference_answer": "A stack is LIFO (last in, first out): the most recently added item is removed first. A queue is FIFO (first in, first out): the earliest added item is removed first. To declare a stack you would just declare an array such as stack=[] and to declare a queue we could use a deque such as queue=deque(). operations for each would be .append(),.pop(),.popleft() etc. In terms of Big O notation each operations follow O(1) TC  Stack example: the undo feature in a text editor. Queue example: jobs waiting to be printed by a printer.",
   "rubric": {
-    "total_points": 8,
+    "total_points": 16,
     "criteria": [
       {
         "id": "definitions",
@@ -26,7 +26,46 @@
           { "points": 2, "description": "Only one valid example, or examples that are vague." },
           { "points": 0, "description": "No valid examples." }
         ]
-      }
+      },
+      {
+      "id": "time_complexity",
+      "name": "Time complexity",
+      "max_points": 4,
+      "levels": [
+        {
+          "points": 4,
+          "description": "Correctly states that Python list append is amortized O(1), list pop from the end is O(1), and deque append and popleft are O(1). Accept O(1) for stack insertion without requiring the word amortized."
+        },
+        {
+          "points": 2,
+          "description": "Correctly states insertion and removal complexity for only one structure, or provides partially correct complexity explanations."
+        },
+        {
+          "points": 0,
+          "description": "Time complexities are missing or incorrect."
+        }
+  ]
+},
+{
+  "id": "python_implementation",
+  "name": "Python implementation",
+  "max_points": 4,
+  "levels": [
+    {
+      "points": 4,
+      "description": "Explains both implementations correctly: a list using append() and pop() for a stack, and collections.deque using append() and popleft() for a queue. Accept other valid implementations with appropriate operations."
+    },
+    {
+      "points": 2,
+      "description": "Explains only one implementation correctly, or identifies appropriate containers for both without explaining how elements are added and removed."
+    },
+    {
+      "points": 0,
+      "description": "Python implementations are missing or incorrect."
+    }
+  ]
+}
+      
     ]
   }
 }

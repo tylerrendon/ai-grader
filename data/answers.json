@@ -1,0 +1,25 @@
+{
+"assignment_id": "sa1",
+"answers": [
+{
+"student_id": "s01",
+"answer": "A stack uses LIFO, so the last element added is removed first. Items are added and removed at the top. An example is undoing changes in a text editor. In Python, use stack = [], append() to add, and pop() to remove. Append is amortized O(1), and popping from the end is O(1). A queue uses FIFO, so the first element added is removed first. Items enter at the back and leave from the front, like print jobs waiting for a printer. In Python, import deque from collections and use queue = deque(), append() to add, and popleft() to remove. Both queue operations are O(1)."
+},
+{
+"student_id": "s02",
+"answer": "A stack is last in first out, like a stack of plates where you take the top plate first. A queue is first in first out, like people waiting in line at a store. Python stacks can use a list with append and pop. Queues can use collections.deque with append and popleft. Adding and removing are usually O(1)."
+},
+{
+"student_id": "s03",
+"answer": "A stack removes the newest item first, while a queue removes the oldest item first. You can make a stack with an empty Python list and a queue with deque. Both have O(1) removal if you use pop for the stack and popleft for the queue. I can't think of a real-world example."
+},
+{
+"student_id": "s04",
+"answer": "A stack is FIFO because the first thing added is the first thing taken out. A queue is LIFO because new items get removed first. A stack is used for the undo button, and a queue is used for printer jobs. In Python I would use a list for both and remove items with pop(). Everything is O(1)."
+},
+{
+"student_id": "s05",
+"answer": "A stack adds and removes things from the top, so the last item you put in comes out first. It is like a pile of plates. A queue stores items until the program needs them. In Python, I would make both using [] and use append to add items. I'm not sure how to remove items from a queue or what the Big O would be."
+}
+]
+}
