@@ -1,7 +1,6 @@
 """AI Grader: grades short answers against the rubric in data/assignment.json.
 
 Run from the repo root:   python app/grader.py
-Needs a .env file with:   ANTHROPIC_API_KEY=your-key
 """
 import json
 import os
