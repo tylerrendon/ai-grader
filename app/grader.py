@@ -34,11 +34,15 @@ def grade(assignment: dict, answer: str) -> dict:
         f"<rubric>\n{json.dumps(assignment['rubric'], indent=2)}\n</rubric>\n\n"
         f"<student_answer>\n{answer}\n</student_answer>"
     )
-    reply = anthropic.Anthropic().messages.create(
-        model=MODEL, max_tokens=1500, temperature=0, system=PROMPT,
-        messages=[{"role": "user", "content": user_msg}],
-    ).content[0].text
-    result = json.loads(reply[reply.find("{"): reply.rfind("}") + 1])
+    reply = OpenAI().chat.completions.create(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": PROMPT},
+            {"role": "user", "content": user_msg},
+        ],
+        response_format={"type": "json_object"},
+    ).choices[0].message.content
+    result = json.loads(reply)
 
     # Check the AI's work with code instead of trusting it
     max_points = {c["id"]: c["max_points"] for c in assignment["rubric"]["criteria"]}
