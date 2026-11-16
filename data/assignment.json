@@ -1,0 +1,32 @@
+{
+  "assignment_id": "sa1",
+  "title": "Short Answer 1: Stacks and Queues",
+  "type": "short_answer",
+  "question": "Explain the difference between a stack and a queue what process are elements added and or removed from then, and give one real-world use for each as well as the Big O notation if implemented.Also please just write a brief text on how each is implemented in python",
+  "reference_answer": "A stack is LIFO (last in, first out): the most recently added item is removed first. A queue is FIFO (first in, first out): the earliest added item is removed first. To declare a stack you would just declare an array such as stack=[] and to declare a queue we could use a deque such as queue=deque() Stack example: the undo feature in a text editor. Queue example: jobs waiting to be printed by a printer.",
+  "rubric": {
+    "total_points": 8,
+    "criteria": [
+      {
+        "id": "definitions",
+        "name": "Correct definitions",
+        "max_points": 4,
+        "levels": [
+          { "points": 4, "description": "Correctly explains both LIFO for stacks and FIFO for queues." },
+          { "points": 2, "description": "Only one structure explained correctly, or both explained vaguely." },
+          { "points": 0, "description": "Definitions missing or wrong." }
+        ]
+      },
+      {
+        "id": "examples",
+        "name": "Real-world examples",
+        "max_points": 4,
+        "levels": [
+          { "points": 4, "description": "A valid, fitting real-world example for both stack and queue." },
+          { "points": 2, "description": "Only one valid example, or examples that are vague." },
+          { "points": 0, "description": "No valid examples." }
+        ]
+      }
+    ]
+  }
+}
