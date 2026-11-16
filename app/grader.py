@@ -8,11 +8,11 @@ import os
 import re
 from pathlib import Path
 
-import anthropic
+from openai import OpenAI
 from dotenv import load_dotenv
 
 load_dotenv()
-MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")
+MODEL = os.getenv("OPENAI_MODEL", "gpt-5-mini")
 DATA = Path(__file__).resolve().parent.parent / "data"
 
 PROMPT = """You are a fair teaching assistant grading a computer science short answer.
