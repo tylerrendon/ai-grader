@@ -38,4 +38,8 @@ CSC 603/803 Generative AI capstone project, San Francisco State University.
 Python, FastAPI, pytest, Docker, LLM API (to be decided).
 
 ## Setup
-Coming soon.
+pip install openai python-dotenv
+
+## Testing
+For check in testing:
+python app/grader.py
