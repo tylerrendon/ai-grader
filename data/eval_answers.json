@@ -1,0 +1,45 @@
+{
+  "assignment_id": "sa1",
+  "answers": [
+    {
+      "student_id": "s06",
+      "answer": "A stack follows LIFO, meaning the last item added is the first item removed. A real-world example is the undo feature in a text editor. In Python, a stack can be made with a list. Use append() to add an item and pop() to remove the last item. These operations are O(1), with append being amortized O(1). A queue follows FIFO, meaning the first item added is the first item removed. A printer waiting line is an example. In Python, use collections.deque, append() to add, and popleft() to remove. Both deque operations are O(1)."
+    },
+    {
+      "student_id": "s07",
+      "answer": "A stack is like a pile of plates. The newest plate is removed first, so it uses LIFO. A queue is like people waiting in line and uses FIFO. Python lists can be used for stacks with append and pop. A deque can be used for queues with append and popleft. The main operations are O(1)."
+    },
+    {
+      "student_id": "s08",
+      "answer": "A stack uses FIFO because the first item put in is the first item taken out. A queue uses LIFO because the newest item is taken out first. Both can be implemented with a Python list and pop(). Their operations are O(1)."
+    },
+    {
+      "student_id": "s09",
+      "answer": "A stack stores items in order and removes them from the top. A queue stores items in order and removes them from the front. For example, a browser back button can use a stack and a line of customers can use a queue. In Python, a stack can use [] with append() and pop(). A queue can use deque with append() and popleft(). The operations are constant time, or O(1)."
+    },
+    {
+      "student_id": "s10",
+      "answer": "Stacks and queues are both data structures. A stack adds items at the beginning and removes items at the beginning. A queue adds items at the end and removes items at the end. A stack could be used for undo, and a queue could be used for printer jobs. Python lists can implement both using append and pop. These operations take O(n)."
+    },
+    {
+      "student_id": "s11",
+      "answer": "A stack is LIFO, so the last item inserted comes out first. A queue is FIFO, so the first item inserted comes out first. An undo system is a stack example, and a customer service line is a queue example. Python lists work well for stacks using append() and pop(). For queues, collections.deque is better because append() and popleft() are O(1)."
+    },
+    {
+      "student_id": "s12",
+      "answer": "A stack removes the most recently added element, while a queue removes the oldest element. A stack is useful for function calls or undo operations. A queue is useful for tasks waiting for a printer. A stack can use a list with append and pop. A queue can use deque with append and popleft. I think both are O(1), but I am not sure about the exact Python details."
+    },
+    {
+      "student_id": "s13",
+      "answer": "A stack has a top, and elements are pushed onto and popped from the top. It follows last in first out. A queue has a back and a front. Elements are added at the back and removed from the front, so it follows first in first out. Python code can use stack = [] and queue = deque(). The stack uses append and pop, while the queue uses append and popleft. These operations are O(1)."
+    },
+    {
+      "student_id": "s14",
+      "answer": "The difference is mainly how items leave. In a stack, the newest item leaves first. In a queue, the oldest item leaves first. For Python, I would use a list for the stack and a list for the queue. I would call append to add and pop to remove. A stack could represent undo history and a queue could represent people waiting in line."
+    },
+    {
+      "student_id": "s15",
+      "answer": "A stack is LIFO, like a stack of books where the last book placed on top is removed first. A queue is FIFO, like a line at a store where the first person in line is served first. In Python, use a list for a stack: append() adds and pop() removes from the end, both O(1). For a queue, use collections.deque: append() adds at the back and popleft() removes from the front in O(1)."
+    }
+  ]
+}
