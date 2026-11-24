@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Grader</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 220px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        #results {
+            display: none;
+        }
+
+        #warning {
+            color: darkred;
+            font-weight: bold;
+        }
+
+        .error {
+            color: darkred;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI Grader</h1>
+
+    <h2>Question</h2>
+    <p>
+        Explain the difference between a stack and a queue, how elements are
+        added and removed, give one real-world use for each, explain the Big O
+        notation, and briefly explain how each is implemented in Python.
+    </p>
+
+    <h2>Student Answer</h2>
+
+    <textarea id="answer" placeholder="Paste the student's answer here"></textarea>
+    <br>
+    <button onclick="gradeAnswer()">Grade Answer</button>
+
+    <p id="message"></p>
+
+    <div id="results">
+        <h2>Grading Results</h2>
+
+        <p>
+            <strong>Total Score:</strong>
+            <span id="total-score"></span>
+        </p>
+
+        <p id="warning"></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Criterion</th>
+                    <th>Score</th>
+                    <th>Justification</th>
+                    <th>Evidence</th>
+                    <th>Gaps</th>
+                </tr>
+            </thead>
+            <tbody id="criteria-results"></tbody>
+        </table>
+
+        <h3>Feedback</h3>
+        <p id="feedback"></p>
+
+        <h3>Study Topics</h3>
+        <ul id="study-topics"></ul>
+    </div>
+
+    <script>
+        // Keep this true while the backend is not ready.
+        // Change it to false after the /grade endpoint works.
+        const USE_SAMPLE_RESULT = true;
+
+        const sampleResult = {
+            criteria: [
+                {
+                    id: "definitions",
+                    score: 4,
+                    max_points: 4,
+                    justification: "The answer correctly explains LIFO and FIFO.",
+                    evidence_quote: "A stack follows LIFO and a queue follows FIFO.",
+                    evidence_found: true,
+                    gaps: []
+                },
+                {
+                    id: "examples",
+                    score: 4,
+                    max_points: 4,
+                    justification: "The answer gives a valid example for both structures.",
+                    evidence_quote: "Undo history is an example of a stack.",
+                    evidence_found: true,
+                    gaps: []
+                },
+                {
+                    id: "time_complexity",
+                    score: 4,
+                    max_points: 4,
+                    justification: "The answer correctly describes the O(1) operations.",
+                    evidence_quote: "The operations are O(1).",
+                    evidence_found: true,
+                    gaps: []
+                },
+                {
+                    id: "python_implementation",
+                    score: 4,
+                    max_points: 4,
+                    justification: "The answer explains list and deque implementations.",
+                    evidence_quote: "Use append and pop for a stack.",
+                    evidence_found: true,
+                    gaps: []
+                }
+            ],
+            total_score: 16,
+            max_score: 16,
+            needs_review: false,
+            feedback: "The answer correctly covers all parts of the question.",
+            study_topics: []
+        };
+
+        async function gradeAnswer() {
+            const answer = document.getElementById("answer").value.trim();
+            const message = document.getElementById("message");
+
+            if (answer === "") {
+                message.textContent = "Please enter a student answer.";
+                message.className = "error";
+                return;
+            }
+
+            message.textContent = "Grading...";
+            message.className = "";
+
+            try {
+                let result;
+
+                if (USE_SAMPLE_RESULT) {
+                    result = sampleResult;
+                } else {
+                    const response = await fetch("/grade", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            answer: answer
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("The grading request failed.");
+                    }
+
+                    result = await response.json();
+                }
+
+                showResults(result);
+                message.textContent = "";
+            } catch (error) {
+                message.textContent = error.message;
+                message.className = "error";
+            }
+        }
+
+        function showResults(result) {
+            document.getElementById("results").style.display = "block";
+
+            document.getElementById("total-score").textContent =
+                result.total_score + " / " + result.max_score;
+
+            const warning = document.getElementById("warning");
+
+            if (result.needs_review) {
+                warning.textContent = "Warning: This grade needs human review.";
+            } else {
+                warning.textContent = "";
+            }
+
+            const tableBody = document.getElementById("criteria-results");
+            tableBody.innerHTML = "";
+
+            result.criteria.forEach(function(criterion) {
+                const row = document.createElement("tr");
+
+                const gaps = criterion.gaps && criterion.gaps.length > 0
+                    ? criterion.gaps.join("<br>")
+                    : "None";
+
+                row.innerHTML = `
+                    <td>${criterion.id}</td>
+                    <td>${criterion.score} / ${criterion.max_points}</td>
+                    <td>${criterion.justification}</td>
+                    <td>${criterion.evidence_quote || "None"}</td>
+                    <td>${gaps}</td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+
+            document.getElementById("feedback").textContent =
+                result.feedback || "No feedback provided.";
+
+            const studyTopics = document.getElementById("study-topics");
+            studyTopics.innerHTML = "";
+
+            if (result.study_topics && result.study_topics.length > 0) {
+                result.study_topics.forEach(function(topic) {
+                    const item = document.createElement("li");
+                    item.textContent =
+                        topic.topic + ": " + topic.why +
+                        " Resource: " + topic.resource;
+                    studyTopics.appendChild(item);
+                });
+            } else {
+                const item = document.createElement("li");
+                item.textContent = "No additional study topics.";
+                studyTopics.appendChild(item);
+            }
+        }
+    </script>
+</body>
+</html>
