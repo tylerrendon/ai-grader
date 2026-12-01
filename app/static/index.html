@@ -92,7 +92,28 @@
         <h3>Study Topics</h3>
         <ul id="study-topics"></ul>
     </div>
+<hr>
 
+<h2>Grade All Students</h2>
+
+<button onclick="showDashboard()">Show Sample Dashboard</button>
+<button onclick="exportCSV()">Export CSV</button>
+
+<table id="dashboard-table">
+    <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Total Score</th>
+            <th>Needs Review</th>
+        </tr>
+    </thead>
+    <tbody id="dashboard-body"></tbody>
+</table>
+
+<h3>Student Details</h3>
+<div id="student-details">
+    Click a student row to see details.
+</div>
     <script>
         // Keep this true while the backend is not ready.
         // Change it to false after the /grade endpoint works.
@@ -143,7 +164,151 @@
             feedback: "The answer correctly covers all parts of the question.",
             study_topics: []
         };
+const sampleBatchResults = [
+    {
+        student_id: "s06",
+        total_score: 16,
+        max_score: 16,
+        needs_review: false,
+        details: "Strong answer covering all rubric criteria."
+    },
+    {
+        student_id: "s07",
+        total_score: 16,
+        max_score: 16,
+        needs_review: false,
+        details: "Short but correct answer."
+    },
+    {
+        student_id: "s08",
+        total_score: 2,
+        max_score: 16,
+        needs_review: true,
+        details: "The stack and queue definitions are reversed."
+    },
+    {
+        student_id: "s09",
+        total_score: 14,
+        max_score: 16,
+        needs_review: false,
+        details: "Correct overall, but definitions are somewhat vague."
+    },
+    {
+        student_id: "s10",
+        total_score: 6,
+        max_score: 16,
+        needs_review: true,
+        details: "Several definitions and complexity statements are incorrect."
+    },
+    {
+        student_id: "s11",
+        total_score: 16,
+        max_score: 16,
+        needs_review: false,
+        details: "Correct answer covering all criteria."
+    },
+    {
+        student_id: "s12",
+        total_score: 14,
+        max_score: 16,
+        needs_review: false,
+        details: "Mostly correct, but uncertain about exact complexity details."
+    },
+    {
+        student_id: "s13",
+        total_score: 12,
+        max_score: 16,
+        needs_review: true,
+        details: "Correct explanation but no real-world examples."
+    },
+    {
+        student_id: "s14",
+        total_score: 10,
+        max_score: 16,
+        needs_review: true,
+        details: "Missing correct queue implementation and complexity."
+    },
+    {
+        student_id: "s15",
+        total_score: 16,
+        max_score: 16,
+        needs_review: false,
+        details: "Correct answer covering all criteria."
+    }
+];
+function addDashboardCell(row, value) {
+    const cell = document.createElement("td");
+    cell.textContent = value;
+    row.appendChild(cell);
+}
 
+function showDashboard() {
+    const dashboardBody = document.getElementById("dashboard-body");
+    dashboardBody.textContent = "";
+
+    sampleBatchResults.forEach(function(student) {
+        const row = document.createElement("tr");
+
+        row.addEventListener("click", function() {
+            showStudentDetails(student);
+        });
+
+        addDashboardCell(row, student.student_id);
+        addDashboardCell(
+            row,
+            student.total_score + " / " + student.max_score
+        );
+        addDashboardCell(
+            row,
+            student.needs_review ? "Yes" : "No"
+        );
+
+        dashboardBody.appendChild(row);
+    });
+}
+
+function showStudentDetails(student) {
+    const details = document.getElementById("student-details");
+
+    details.textContent =
+        student.student_id +
+        ": " +
+        student.details +
+        " Score: " +
+        student.total_score +
+        " / " +
+        student.max_score +
+        ". Needs review: " +
+        (student.needs_review ? "Yes" : "No");
+}
+
+function exportCSV() {
+    const rows = [
+        ["Student ID", "Total Score", "Needs Review"]
+    ];
+
+    sampleBatchResults.forEach(function(student) {
+        rows.push([
+            student.student_id,
+            student.total_score + " / " + student.max_score,
+            student.needs_review ? "Yes" : "No"
+        ]);
+    });
+
+    const csv = rows.map(function(row) {
+        return row.join(",");
+    }).join("\n");
+
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "grading-results.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
         async function gradeAnswer() {
             const answer = document.getElementById("answer").value.trim();
             const message = document.getElementById("message");
@@ -206,22 +371,36 @@
             tableBody.innerHTML = "";
 
             result.criteria.forEach(function(criterion) {
-                const row = document.createElement("tr");
+    const row = document.createElement("tr");
 
-                const gaps = criterion.gaps && criterion.gaps.length > 0
-                    ? criterion.gaps.join("<br>")
-                    : "None";
+    function addCell(value) {
+        const cell = document.createElement("td");
+        cell.textContent = value || "None";
+        row.appendChild(cell);
+    }
 
-                row.innerHTML = `
-                    <td>${criterion.id}</td>
-                    <td>${criterion.score} / ${criterion.max_points}</td>
-                    <td>${criterion.justification}</td>
-                    <td>${criterion.evidence_quote || "None"}</td>
-                    <td>${gaps}</td>
-                `;
+    addCell(criterion.id);
+    addCell(`${criterion.score} / ${criterion.max_points}`);
+    addCell(criterion.justification);
+    addCell(criterion.evidence_quote);
 
-                tableBody.appendChild(row);
-            });
+    const gapsCell = document.createElement("td");
+
+    if (criterion.gaps && criterion.gaps.length > 0) {
+        criterion.gaps.forEach(function(gap, index) {
+            if (index > 0) {
+                gapsCell.appendChild(document.createElement("br"));
+            }
+
+            gapsCell.appendChild(document.createTextNode(gap));
+        });
+    } else {
+        gapsCell.textContent = "None";
+    }
+
+    row.appendChild(gapsCell);
+    tableBody.appendChild(row);
+});
 
             document.getElementById("feedback").textContent =
                 result.feedback || "No feedback provided.";
