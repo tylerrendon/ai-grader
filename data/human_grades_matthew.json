@@ -1,0 +1,75 @@
+{
+  "grader": "Matthew",
+  "grades": [
+    {
+      "student_id": "s06",
+      "definitions": 4,
+      "examples": 4,
+      "time_complexity": 4,
+      "python_implementation": 4
+    },
+    {
+      "student_id": "s07",
+      "definitions": 4,
+      "examples": 4,
+      "time_complexity": 4,
+      "python_implementation": 4
+    },
+    {
+      "student_id": "s08",
+      "definitions": 0,
+      "examples": 0,
+      "time_complexity": 2,
+      "python_implementation": 0
+    },
+    {
+      "student_id": "s09",
+      "definitions": 2,
+      "examples": 4,
+      "time_complexity": 4,
+      "python_implementation": 4
+    },
+    {
+      "student_id": "s10",
+      "definitions": 0,
+      "examples": 4,
+      "time_complexity": 0,
+      "python_implementation": 2
+    },
+    {
+      "student_id": "s11",
+      "definitions": 4,
+      "examples": 4,
+      "time_complexity": 4,
+      "python_implementation": 4
+    },
+    {
+      "student_id": "s12",
+      "definitions": 4,
+      "examples": 4,
+      "time_complexity": 2,
+      "python_implementation": 4
+    },
+    {
+      "student_id": "s13",
+      "definitions": 4,
+      "examples": 0,
+      "time_complexity": 4,
+      "python_implementation": 4
+    },
+    {
+      "student_id": "s14",
+      "definitions": 4,
+      "examples": 4,
+      "time_complexity": 0,
+      "python_implementation": 2
+    },
+    {
+      "student_id": "s15",
+      "definitions": 4,
+      "examples": 4,
+      "time_complexity": 4,
+      "python_implementation": 4
+    }
+  ]
+}
