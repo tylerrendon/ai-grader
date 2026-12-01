@@ -1,0 +1,67 @@
+{
+  "assignment_id": "sa1",
+  "rater": "Claude (AI reference grader, not a human)",
+  "note": "Independent grades for s06-s15 using the rubric in data/assignment.json. Each criterion is scored 4, 2 or 0. Analogies that only describe how the structure behaves (\"like a pile of plates\") were treated as vague examples (2); actual uses (\"undo history\", \"printer jobs\") got full credit (4). A general \"operations are O(1)\" with no breakdown by structure got partial credit (2).",
+  "grades": [
+    {
+      "student_id": "s06",
+      "scores": { "definitions": 4, "examples": 4, "time_complexity": 4, "python_implementation": 4 },
+      "total": 16,
+      "notes": "Complete: LIFO/FIFO, undo and printer examples, amortized O(1) append, O(1) pop and deque ops, list and deque with the right methods."
+    },
+    {
+      "student_id": "s07",
+      "scores": { "definitions": 4, "examples": 2, "time_complexity": 2, "python_implementation": 4 },
+      "total": 12,
+      "notes": "Plates and a waiting line are analogies, not real-world uses. 'Main operations are O(1)' is not broken down by structure."
+    },
+    {
+      "student_id": "s08",
+      "scores": { "definitions": 0, "examples": 0, "time_complexity": 2, "python_implementation": 2 },
+      "total": 4,
+      "notes": "LIFO and FIFO are swapped. No examples. O(1) is right for list pop() on a stack, but a list with pop() does not work as a queue."
+    },
+    {
+      "student_id": "s09",
+      "scores": { "definitions": 2, "examples": 4, "time_complexity": 2, "python_implementation": 4 },
+      "total": 12,
+      "notes": "Says where items are removed (top vs front) but never states LIFO/FIFO or newest vs oldest. Good examples (back button, customer line). O(1) stated generally."
+    },
+    {
+      "student_id": "s10",
+      "scores": { "definitions": 2, "examples": 4, "time_complexity": 0, "python_implementation": 2 },
+      "total": 8,
+      "notes": "Stack description (same end) is consistent with LIFO, but the queue description (add and remove at the end) is wrong. Says O(n), which is incorrect. Lists for both: fine for the stack, wrong for the queue."
+    },
+    {
+      "student_id": "s11",
+      "scores": { "definitions": 4, "examples": 4, "time_complexity": 2, "python_implementation": 4 },
+      "total": 14,
+      "notes": "Strong answer. Only gives Big O for the deque, not for the stack's list operations."
+    },
+    {
+      "student_id": "s12",
+      "scores": { "definitions": 4, "examples": 4, "time_complexity": 2, "python_implementation": 4 },
+      "total": 14,
+      "notes": "Correct ideas and good examples. Big O is hedged ('I think both are O(1)') and not explained per structure."
+    },
+    {
+      "student_id": "s13",
+      "scores": { "definitions": 4, "examples": 0, "time_complexity": 2, "python_implementation": 4 },
+      "total": 10,
+      "notes": "Clear LIFO/FIFO and correct implementations, but no real-world example at all. O(1) stated generally."
+    },
+    {
+      "student_id": "s14",
+      "scores": { "definitions": 4, "examples": 4, "time_complexity": 0, "python_implementation": 2 },
+      "total": 10,
+      "notes": "Newest-first vs oldest-first is correct. Undo history and a waiting-line system are valid uses. No Big O. Uses a list with pop() for the queue, which is wrong."
+    },
+    {
+      "student_id": "s15",
+      "scores": { "definitions": 4, "examples": 2, "time_complexity": 4, "python_implementation": 4 },
+      "total": 14,
+      "notes": "Strong on definitions, Big O and Python. Books and a store line are analogies rather than uses of the data structure."
+    }
+  ]
+}
