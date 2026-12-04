@@ -1,5 +1,3 @@
-
-import json
 import re
 from pathlib import Path
 
@@ -8,52 +6,52 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from grader import DATA, grade
+from grader import grade
 
-ASSIGNMENT = json.loads((DATA / "assignment.json").read_text(encoding="utf-8"))
-CORRECTNESS_RUBRIC = {"total_points": 2, "criteria": [{
+# Every question is scored 2 = correct, 1 = partly correct, 0 = wrong.
+RUBRIC = {"total_points": 2, "criteria": [{
     "id": "correctness", "name": "Correctness", "max_points": 2,
-    "levels": [{"points": 2, "description": "Correct and complete compared to the reference answer."},
-               {"points": 1, "description": "Partially correct or missing key parts."},
-               {"points": 0, "description": "Incorrect or missing."}]}]}
+    "levels": [{"points": 2, "description": "Correct and complete compared to the teacher's answer."},
+               {"points": 1, "description": "Partly correct or missing key parts."},
+               {"points": 0, "description": "Wrong or missing."}]}]}
 
-app = FastAPI(title="AI Grader")
+app = FastAPI()
 
 
 class GradeRequest(BaseModel):
-    answer: str
-    question: str | None = None  # from /parse; omit to grade against data/assignment.json
-    reference_answer: str = ""
+    document: str    # the teacher's questions and answers
+    submission: str  # one student's answers
 
-
-class ParseRequest(BaseModel):
-    text: str
-
-
-def parse_assignment(text):
-    questions = []
-    for block in re.split(r"^\d+\.\s", text, flags=re.M)[1:]:
-        question, _, answer = block.partition("Answer:")
-        questions.append({"question": question.strip(), "reference_answer": answer.strip()})
-    return questions
 
 #regex, as of now lets assume that professors are following the format of Q/A, if time permits we can figure out how to have it so that the professor can upload any format of theres like Q/A or question and then no answer at all or even question and then answer in another format. for now we'll assume this
-
-
-@app.post("/parse")
-def parse(req: ParseRequest):
-    return parse_assignment(req.text)
+def split_by_number(text):
+    # Turns "1. aaa  2. bbb" into {"1": "aaa", "2": "bbb"}
+    pieces = re.split(r"^(\d+)\.\s", text, flags=re.M)
+    numbered = {}
+    for i in range(1, len(pieces), 2):
+        numbered[pieces[i]] = pieces[i + 1].strip()
+    return numbered
 
 
 @app.post("/grade")
-def grade_answer(req: GradeRequest):
-    # Plain def, not async: grade() makes a blocking OpenAI call, so FastAPI runs it in a thread.
-    assignment = ASSIGNMENT if req.question is None else {
-        "question": req.question, "reference_answer": req.reference_answer, "rubric": CORRECTNESS_RUBRIC}
-    return grade(assignment, req.answer)
+def grade_submission(req: GradeRequest):
+    questions = split_by_number(req.document)
+    answers = split_by_number(req.submission)
+    results = []
+    for number, text in questions.items():
+        parts = text.split("Answer:")
+        question = parts[0].strip()
+        teacher_answer = parts[1].strip() if len(parts) > 1 else ""
+        student_answer = answers.get(number, "")  # skipped question = empty answer
+
+        result = grade({"question": question, "reference_answer": teacher_answer, "rubric": RUBRIC}, student_answer)
+        result["number"] = number
+        result["question"] = question
+        results.append(result)
+    return results
 
 
-# Serves static/index.html at "/". Mounted last so it doesn't shadow /grade.
+# Serves the web page (static/index.html). Must stay below /grade.
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))
 
 
