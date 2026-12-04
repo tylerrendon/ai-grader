@@ -48,18 +48,35 @@
 <body>
     <h1>AI Grader</h1>
 
-    <h2>Question</h2>
-    <p>
-        Explain the difference between a stack and a queue, how elements are
-        added and removed, give one real-world use for each, explain the Big O
-        notation, and briefly explain how each is implemented in Python.
-    </p>
+   <h2>Teacher Answer Key</h2>
 
-    <h2>Student Answer</h2>
+<p>
+    Paste the teacher's questions and answers using this format:
+</p>
 
-    <textarea id="answer" placeholder="Paste the student's answer here"></textarea>
-    <br>
-    <button onclick="gradeAnswer()">Grade Answer</button>
+<textarea
+    id="answer-key"
+    placeholder="1. What is a base case?
+
+Answer: The condition where a recursive function stops calling itself.
+
+2. Next question?
+
+Answer: ..."
+></textarea>
+
+<h2>Student Submission</h2>
+
+<textarea
+    id="student-submission"
+    placeholder="1. Student answer to question 1
+
+2. Student answer to question 2"
+></textarea>
+
+<br>
+
+<button onclick="gradeAnswer()">Grade Answer</button>
 
     <p id="message"></p>
 
@@ -115,9 +132,8 @@
     Click a student row to see details.
 </div>
     <script>
-        // Keep this true while the backend is not ready.
-        // Change it to false after the /grade endpoint works.
-        const USE_SAMPLE_RESULT = true;
+
+        const USE_SAMPLE_RESULT = false;
 
         const sampleResult = {
             criteria: [
@@ -310,118 +326,161 @@ function exportCSV() {
     URL.revokeObjectURL(url);
 }
         async function gradeAnswer() {
-            const answer = document.getElementById("answer").value.trim();
-            const message = document.getElementById("message");
+    const documentText =
+        document.getElementById("answer-key").value.trim();
 
-            if (answer === "") {
-                message.textContent = "Please enter a student answer.";
-                message.className = "error";
-                return;
-            }
+    const submissionText =
+        document.getElementById("student-submission").value.trim();
 
-            message.textContent = "Grading...";
-            message.className = "";
+    const message = document.getElementById("message");
 
-            try {
-                let result;
-
-                if (USE_SAMPLE_RESULT) {
-                    result = sampleResult;
-                } else {
-                    const response = await fetch("/grade", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify({
-                            answer: answer
-                        })
-                    });
-
-                    if (!response.ok) {
-                        throw new Error("The grading request failed.");
-                    }
-
-                    result = await response.json();
-                }
-
-                showResults(result);
-                message.textContent = "";
-            } catch (error) {
-                message.textContent = error.message;
-                message.className = "error";
-            }
-        }
-
-        function showResults(result) {
-            document.getElementById("results").style.display = "block";
-
-            document.getElementById("total-score").textContent =
-                result.total_score + " / " + result.max_score;
-
-            const warning = document.getElementById("warning");
-
-            if (result.needs_review) {
-                warning.textContent = "Warning: This grade needs human review.";
-            } else {
-                warning.textContent = "";
-            }
-
-            const tableBody = document.getElementById("criteria-results");
-            tableBody.innerHTML = "";
-
-            result.criteria.forEach(function(criterion) {
-    const row = document.createElement("tr");
-
-    function addCell(value) {
-        const cell = document.createElement("td");
-        cell.textContent = value || "None";
-        row.appendChild(cell);
+    if (documentText === "" || submissionText === "") {
+        message.textContent =
+            "Please enter both the teacher answer key and student submission.";
+        message.className = "error";
+        return;
     }
 
-    addCell(criterion.id);
-    addCell(`${criterion.score} / ${criterion.max_points}`);
-    addCell(criterion.justification);
-    addCell(criterion.evidence_quote);
+    message.textContent = "Grading...";
+    message.className = "";
 
-    const gapsCell = document.createElement("td");
+    try {
+        const response = await fetch("/grade", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                document: documentText,
+                submission: submissionText
+            })
+        });
 
-    if (criterion.gaps && criterion.gaps.length > 0) {
-        criterion.gaps.forEach(function(gap, index) {
-            if (index > 0) {
-                gapsCell.appendChild(document.createElement("br"));
+        if (!response.ok) {
+            throw new Error("The grading request failed.");
+        }
+
+        const results = await response.json();
+
+        showResults(results);
+
+        message.textContent = "";
+    } catch (error) {
+        message.textContent = error.message;
+        message.className = "error";
+    }
+}
+
+        function showResults(results) {
+    if (!Array.isArray(results)) {
+        results = [results];
+    }
+
+    document.getElementById("results").style.display = "block";
+
+    let totalScore = 0;
+    let maxScore = 0;
+    let needsReview = false;
+
+    const tableBody = document.getElementById("criteria-results");
+    tableBody.textContent = "";
+
+    results.forEach(function(result) {
+        totalScore += result.total_score || 0;
+        maxScore += result.max_score || 0;
+
+        if (result.needs_review) {
+            needsReview = true;
+        }
+
+        const questionRow = document.createElement("tr");
+        const questionCell = document.createElement("td");
+
+        questionCell.colSpan = 5;
+        questionCell.textContent =
+            "Question " + result.number + ": " + result.question;
+
+        questionRow.appendChild(questionCell);
+        tableBody.appendChild(questionRow);
+
+        result.criteria.forEach(function(criterion) {
+            const row = document.createElement("tr");
+
+            function addCell(value) {
+                const cell = document.createElement("td");
+                cell.textContent = value || "None";
+                row.appendChild(cell);
             }
 
-            gapsCell.appendChild(document.createTextNode(gap));
+            addCell(criterion.id);
+            addCell(
+                criterion.score + " / " + criterion.max_points
+            );
+            addCell(criterion.justification);
+            addCell(criterion.evidence_quote);
+
+            const gapsCell = document.createElement("td");
+
+            if (criterion.gaps && criterion.gaps.length > 0) {
+                gapsCell.textContent = criterion.gaps.join(", ");
+            } else {
+                gapsCell.textContent = "None";
+            }
+
+            row.appendChild(gapsCell);
+            tableBody.appendChild(row);
+        });
+    });
+
+    document.getElementById("total-score").textContent =
+        totalScore + " / " + maxScore;
+
+    const warning = document.getElementById("warning");
+
+    if (needsReview) {
+        warning.textContent =
+            "Warning: Some questions need human review.";
+    } else {
+        warning.textContent = "";
+    }
+
+    const feedback = results
+        .map(function(result) {
+            return "Question " + result.number + ": " + result.feedback;
+        })
+        .join(" ");
+
+    document.getElementById("feedback").textContent =
+        feedback || "No feedback provided.";
+
+    const studyTopics = document.getElementById("study-topics");
+    studyTopics.textContent = "";
+
+    const topics = [];
+
+    results.forEach(function(result) {
+        if (result.study_topics) {
+            result.study_topics.forEach(function(topic) {
+                topics.push(
+                    topic.topic + ": " + topic.why +
+                    " Resource: " + topic.resource
+                );
+            });
+        }
+    });
+
+    if (topics.length > 0) {
+        topics.forEach(function(topic) {
+            const item = document.createElement("li");
+            item.textContent = topic;
+            studyTopics.appendChild(item);
         });
     } else {
-        gapsCell.textContent = "None";
+        const item = document.createElement("li");
+        item.textContent = "No additional study topics.";
+        studyTopics.appendChild(item);
     }
-
-    row.appendChild(gapsCell);
-    tableBody.appendChild(row);
-});
-
-            document.getElementById("feedback").textContent =
-                result.feedback || "No feedback provided.";
-
-            const studyTopics = document.getElementById("study-topics");
-            studyTopics.innerHTML = "";
-
-            if (result.study_topics && result.study_topics.length > 0) {
-                result.study_topics.forEach(function(topic) {
-                    const item = document.createElement("li");
-                    item.textContent =
-                        topic.topic + ": " + topic.why +
-                        " Resource: " + topic.resource;
-                    studyTopics.appendChild(item);
-                });
-            } else {
-                const item = document.createElement("li");
-                item.textContent = "No additional study topics.";
-                studyTopics.appendChild(item);
-            }
-        }
+}
     </script>
 </body>
 </html>
