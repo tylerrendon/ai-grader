@@ -36,9 +36,11 @@ def load_reference():
     scores, raters = {}, []
     for f in files:
         d = load(f)
-        raters.append(d.get("rater", f.stem))
+        raters.append(d.get("rater") or d.get("grader") or f.stem)
         for g in d["grades"]:
-            for crit, s in g["scores"].items():
+            # Scores can be nested under "scores" or listed directly on each student
+            crits = g.get("scores") or {k: v for k, v in g.items() if k != "student_id"}
+            for crit, s in crits.items():
                 scores.setdefault(g["student_id"], {}).setdefault(crit, []).append(float(s))
     return {sid: {c: sum(v) / len(v) for c, v in crits.items()} for sid, crits in scores.items()}, raters
 
