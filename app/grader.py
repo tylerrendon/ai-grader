@@ -12,6 +12,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 MODEL = os.getenv("OPENAI_MODEL", "gpt-5-mini")
+# How long the model "thinks" before answering: minimal (fastest), low, medium, high
+REASONING_EFFORT = os.getenv("OPENAI_REASONING_EFFORT", "minimal")
 DATA = Path(__file__).resolve().parent.parent / "data"
 
 PROMPT = """You are a fair teaching assistant grading a computer science short answer.
@@ -47,6 +49,7 @@ def grade(assignment: dict, answer: str) -> dict:
     )
     reply = OpenAI().chat.completions.create(
         model=MODEL,
+        reasoning_effort=REASONING_EFFORT,
         messages=[
             {"role": "system", "content": PROMPT},
             {"role": "user", "content": user_msg},
