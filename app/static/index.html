@@ -143,16 +143,15 @@ Student ID: 9020033
 </div>
     <script>
 
-        // Filled in by gradeAllStudents() with the real results from /grade-batch
         let batchResults = [];
 
-        // When the page opens, show the last class that was graded (saved in the database)
-        fetch("/results")
-            .then(function(response) { return response.json(); })
-            .then(function(saved) {
-                batchResults = saved;
-                showDashboard();
-            });
+        async function loadSavedResults() {
+            const response = await fetch("/results");
+            batchResults = await response.json();
+            showDashboard();
+        }
+
+        loadSavedResults();
 
 function addDashboardCell(row, value) {
     const cell = document.createElement("td");

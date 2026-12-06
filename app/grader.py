@@ -12,7 +12,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 MODEL = os.getenv("OPENAI_MODEL", "gpt-5-mini")
-# How long the model "thinks" before answering: minimal (fastest), low, medium, high
 REASONING_EFFORT = os.getenv("OPENAI_REASONING_EFFORT", "minimal")
 DATA = Path(__file__).resolve().parent.parent / "data"
 
