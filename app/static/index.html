@@ -71,7 +71,17 @@ Answer: ..."
     id="student-submission"
     placeholder="1. Student answer to question 1
 
-2. Student answer to question 2"
+2. Student answer to question 2
+
+To grade a whole class with Grade All Students, start each student with their ID:
+
+Student ID: 9014551
+1. ...
+2. ...
+
+Student ID: 9020033
+1. ...
+2. ..."
 ></textarea>
 
 <br>
@@ -113,7 +123,7 @@ Answer: ..."
 
 <h2>Grade All Students</h2>
 
-<button onclick="showDashboard()">Show Sample Dashboard</button>
+<button onclick="gradeAllStudents()">Grade All Students</button>
 <button onclick="exportCSV()">Export CSV</button>
 
 <table id="dashboard-table">
@@ -133,125 +143,17 @@ Answer: ..."
 </div>
     <script>
 
-        const USE_SAMPLE_RESULT = false;
+        // Filled in by gradeAllStudents() with the real results from /grade-batch
+        let batchResults = [];
 
-        const sampleResult = {
-            criteria: [
-                {
-                    id: "definitions",
-                    score: 4,
-                    max_points: 4,
-                    justification: "The answer correctly explains LIFO and FIFO.",
-                    evidence_quote: "A stack follows LIFO and a queue follows FIFO.",
-                    evidence_found: true,
-                    gaps: []
-                },
-                {
-                    id: "examples",
-                    score: 4,
-                    max_points: 4,
-                    justification: "The answer gives a valid example for both structures.",
-                    evidence_quote: "Undo history is an example of a stack.",
-                    evidence_found: true,
-                    gaps: []
-                },
-                {
-                    id: "time_complexity",
-                    score: 4,
-                    max_points: 4,
-                    justification: "The answer correctly describes the O(1) operations.",
-                    evidence_quote: "The operations are O(1).",
-                    evidence_found: true,
-                    gaps: []
-                },
-                {
-                    id: "python_implementation",
-                    score: 4,
-                    max_points: 4,
-                    justification: "The answer explains list and deque implementations.",
-                    evidence_quote: "Use append and pop for a stack.",
-                    evidence_found: true,
-                    gaps: []
-                }
-            ],
-            total_score: 16,
-            max_score: 16,
-            needs_review: false,
-            feedback: "The answer correctly covers all parts of the question.",
-            study_topics: []
-        };
-const sampleBatchResults = [
-    {
-        student_id: "s06",
-        total_score: 16,
-        max_score: 16,
-        needs_review: false,
-        details: "Strong answer covering all rubric criteria."
-    },
-    {
-        student_id: "s07",
-        total_score: 16,
-        max_score: 16,
-        needs_review: false,
-        details: "Short but correct answer."
-    },
-    {
-        student_id: "s08",
-        total_score: 2,
-        max_score: 16,
-        needs_review: true,
-        details: "The stack and queue definitions are reversed."
-    },
-    {
-        student_id: "s09",
-        total_score: 14,
-        max_score: 16,
-        needs_review: false,
-        details: "Correct overall, but definitions are somewhat vague."
-    },
-    {
-        student_id: "s10",
-        total_score: 6,
-        max_score: 16,
-        needs_review: true,
-        details: "Several definitions and complexity statements are incorrect."
-    },
-    {
-        student_id: "s11",
-        total_score: 16,
-        max_score: 16,
-        needs_review: false,
-        details: "Correct answer covering all criteria."
-    },
-    {
-        student_id: "s12",
-        total_score: 14,
-        max_score: 16,
-        needs_review: false,
-        details: "Mostly correct, but uncertain about exact complexity details."
-    },
-    {
-        student_id: "s13",
-        total_score: 12,
-        max_score: 16,
-        needs_review: true,
-        details: "Correct explanation but no real-world examples."
-    },
-    {
-        student_id: "s14",
-        total_score: 10,
-        max_score: 16,
-        needs_review: true,
-        details: "Missing correct queue implementation and complexity."
-    },
-    {
-        student_id: "s15",
-        total_score: 16,
-        max_score: 16,
-        needs_review: false,
-        details: "Correct answer covering all criteria."
-    }
-];
+        // When the page opens, show the last class that was graded (saved in the database)
+        fetch("/results")
+            .then(function(response) { return response.json(); })
+            .then(function(saved) {
+                batchResults = saved;
+                showDashboard();
+            });
+
 function addDashboardCell(row, value) {
     const cell = document.createElement("td");
     cell.textContent = value;
@@ -262,7 +164,7 @@ function showDashboard() {
     const dashboardBody = document.getElementById("dashboard-body");
     dashboardBody.textContent = "";
 
-    sampleBatchResults.forEach(function(student) {
+    batchResults.forEach(function(student) {
         const row = document.createElement("tr");
 
         row.addEventListener("click", function() {
@@ -284,26 +186,58 @@ function showDashboard() {
 }
 
 function showStudentDetails(student) {
-    const details = document.getElementById("student-details");
+    document.getElementById("student-details").textContent =
+        "Showing student " + student.student_id + " in Grading Results above.";
+    showResults(student.results);
+    document.getElementById("results").scrollIntoView();
+}
 
-    details.textContent =
-        student.student_id +
-        ": " +
-        student.details +
-        " Score: " +
-        student.total_score +
-        " / " +
-        student.max_score +
-        ". Needs review: " +
-        (student.needs_review ? "Yes" : "No");
+async function gradeAllStudents() {
+    const documentText = document.getElementById("answer-key").value.trim();
+    const submissionText = document.getElementById("student-submission").value.trim();
+    const message = document.getElementById("message");
+
+    if (documentText === "" || submissionText === "") {
+        message.textContent = "Please enter both the teacher answer key and student submissions.";
+        message.className = "error";
+        return;
+    }
+
+    message.textContent = "Grading all students...";
+    message.className = "";
+
+    try {
+        const response = await fetch("/grade-batch", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ document: documentText, submission: submissionText })
+        });
+
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.detail || "The grading request failed.");
+        }
+
+        batchResults = await response.json();
+        showDashboard();
+        message.textContent = "";
+    } catch (error) {
+        message.textContent = error.message;
+        message.className = "error";
+    }
 }
 
 function exportCSV() {
+    if (batchResults.length === 0) {
+        alert("Grade the students first.");
+        return;
+    }
+
     const rows = [
         ["Student ID", "Total Score", "Needs Review"]
     ];
 
-    sampleBatchResults.forEach(function(student) {
+    batchResults.forEach(function(student) {
         rows.push([
             student.student_id,
             student.total_score + " / " + student.max_score,
