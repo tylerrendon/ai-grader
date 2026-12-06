@@ -92,11 +92,14 @@ def grade_batch(req: GradeRequest):
     graded_at = datetime.now().isoformat()  # same time for the whole class
     rows = []
     for student_id, submission in students.items():
-        results = grade_one_student(req.document, submission)
+        try:
+            results = grade_one_student(req.document, submission)
+        except Exception:
+            results = []  # this student failed (shows as 0 / 0, needs review); keep grading the rest
 
         total = 0
         max_total = 0
-        needs_review = False
+        needs_review = not results  # a failed student always needs review
         for r in results:
             total += r["total_score"]
             max_total += r["max_score"]

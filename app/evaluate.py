@@ -5,7 +5,7 @@ Run from the repo root:
     python app/evaluate.py --baseline       # plain one-line prompt
     python app/evaluate.py --from-results   # re-use the last saved run (no API calls)
 
-Reference grades: data/grades_claude.json and any data/human_grades_*.json
+Reference grades: data/human_grades_*.json (real human grades only)
 (averaged per student and criterion when there are several).
 """
 import argparse
@@ -30,7 +30,7 @@ def load(path):
 
 def load_reference():
     """Average all reference grade files into {student_id: {criterion: score}}."""
-    files = sorted(DATA.glob("human_grades_*.json")) + sorted(DATA.glob("grades_claude.json"))
+    files = sorted(DATA.glob("human_grades_*.json"))
     if not files:
         sys.exit("No reference grade files found in data/.")
     scores, raters = {}, []
