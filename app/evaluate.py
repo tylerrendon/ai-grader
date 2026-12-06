@@ -49,6 +49,7 @@ def grade_baseline(assignment, answer):
     """Plain prompt: rubric + answer, no evidence rules, no reference answer, no checks."""
     reply = grader.OpenAI().chat.completions.create(
         model=grader.MODEL,
+        reasoning_effort=grader.REASONING_EFFORT,
         messages=[{"role": "system", "content": BASELINE_PROMPT},
                   {"role": "user", "content": f"Question: {assignment['question']}\n\n"
                                               f"Rubric: {json.dumps(assignment['rubric'])}\n\n"
