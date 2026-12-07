@@ -1,75 +1,281 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AI Grader</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
+        :root {
+            --accent: #4F46E5;
+            --accent-dark: #3730A3;
+            --accent-soft: #EEF0FF;
+            --text: #1E2430;
+            --muted: #5B6472;
+            --border: #E4E7EC;
+            --bg: #F6F7F9;
         }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, system-ui, Arial, sans-serif;
+        }
+
+        header {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .bar, main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 32px;
+        }
+
+        .bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav { display: flex; gap: 4px; flex-wrap: wrap; }
+
+        nav a {
+            padding: 8px 14px;
+            border-radius: 8px;
+            color: #4B5563;
+            font-weight: 500;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        nav a:hover, nav a.active { background: var(--accent-soft); color: var(--accent-dark); }
+
+        .model { margin-left: auto; font-size: 13px; color: var(--muted); }
+
+        main {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        h1 { margin: 0 0 6px; font-size: 28px; }
+        h2 { margin: 0; font-size: 18px; }
+        h3 { margin: 0 0 6px; font-size: 15px; }
+
+        .lead { margin: 0; color: var(--muted); font-size: 15px; }
+
+        .inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .input-card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label { font-weight: 600; font-size: 15px; }
+
+        .hint { font-size: 13px; color: var(--muted); }
 
         textarea {
             width: 100%;
             height: 220px;
-            padding: 10px;
-            font-size: 16px;
+            padding: 12px;
+            font: 14px Inter, system-ui, Arial, sans-serif;
+            border: 1px solid #D0D5DD;
+            border-radius: 10px;
+            background: #FCFCFD;
+            resize: vertical;
         }
 
+        textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
         button {
-            margin-top: 12px;
-            padding: 10px 20px;
-            font-size: 16px;
+            min-height: 44px;
+            padding: 0 22px;
+            border-radius: 10px;
+            font: 600 15px Inter, system-ui, Arial, sans-serif;
             cursor: pointer;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
+        .primary { border: 0; background: var(--accent); color: #FFFFFF; }
+        .primary:hover { background: var(--accent-dark); }
+        .secondary { border: 1px solid #C7CBF5; background: #FFFFFF; color: var(--accent-dark); }
+        .secondary:hover { background: var(--accent-soft); }
+        .plain { border: 1px solid #D0D5DD; background: #FFFFFF; color: var(--text); font-size: 14px; min-height: 40px; padding: 0 16px; }
+
+        #message { margin: 0; font-size: 14px; color: var(--muted); }
+        #message:empty { display: none; }
+        #message.error { color: #A61B1B; font-weight: 600; }
+
+        #results { display: none; overflow: hidden; }
+
+        .summary {
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: baseline;
+            border-bottom: 1px solid var(--border);
         }
 
-        th, td {
-    padding: 10px;
-    text-align: left;
-    vertical-align: top;
-}
+        .summary-label { font-size: 13px; color: var(--muted); }
+        #total-score { font-size: 32px; font-weight: 700; }
 
-#results {
-    display: none;
-}
+        #warning {
+            margin: 0;
+            padding: 6px 12px;
+            border-radius: 99px;
+            background: #FDECEC;
+            color: #A61B1B;
+            font-size: 13px;
+            font-weight: 600;
+        }
 
-#warning {
-    font-weight: bold;
-}
+        #warning:empty { display: none; }
+
+        .table-wrap { overflow-x: auto; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+        #results table { min-width: 760px; }
+
+        th {
+            padding: 10px 12px;
+            background: #F9FAFB;
+            color: var(--muted);
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        td {
+            padding: 12px;
+            border-top: 1px solid #EEF0F3;
+            text-align: left;
+            vertical-align: top;
+            color: #374151;
+        }
+
+        th:first-child, td:first-child { padding-left: 20px; }
+        th:last-child, td:last-child { padding-right: 20px; }
+
+        /* Question heading rows added by showResults() */
+        #criteria-results td[colspan] { background: #F5F6FF; color: var(--text); font-weight: 600; }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            background: #FCFCFD;
+        }
+
+        #feedback { margin: 0; font-size: 14px; line-height: 1.55; color: #374151; }
+        #study-topics { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #374151; }
+
+        .dash { overflow: hidden; }
+
+        .dash-head {
+            padding: 18px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dash-head .plain { margin-left: auto; }
+
+        #dashboard-body tr { cursor: pointer; }
+        #dashboard-body tr:hover td { background: #F5F6FF; }
+        #dashboard-body td:first-child { font-weight: 600; color: var(--text); }
+
+        #student-details { padding: 14px 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
     </style>
 </head>
 <body>
-    <h1>AI Grader</h1>
+<header>
+    <div class="bar">
+        <div class="logo">
+            <span class="logo-mark"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L20 6"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg></span>
+            AI Grader
+        </div>
+        <nav aria-label="Main">
+            <a href="#grade" class="active">Grade</a>
+            <a href="#class">Class dashboard</a>
+        </nav>
+        <span class="model">gpt-5-mini · answers are checked by code</span>
+    </div>
+</header>
 
-   <h2>Teacher Answer Key</h2>
+<main>
+    <div id="grade">
+        <h1>Grade submissions</h1>
+        <p class="lead">Paste your answer key and one or more student submissions. Every score comes with evidence quoted from the student's answer.</p>
+    </div>
 
-<p>
-    Paste the teacher's questions and answers using this format:
-</p>
-
-<textarea
-    id="answer-key"
-    placeholder="1. What is a base case?
+    <div class="inputs">
+        <section class="card input-card">
+            <label for="answer-key">Teacher Answer Key</label>
+            <span class="hint">Number each question and write <b>Answer:</b> before the answer.</span>
+            <textarea
+                id="answer-key"
+                placeholder="1. What is a base case?
 
 Answer: The condition where a recursive function stops calling itself.
 
 2. Next question?
 
 Answer: ..."
-></textarea>
+            ></textarea>
+        </section>
 
-<h2>Student Submission</h2>
-
-<textarea
-    id="student-submission"
-    placeholder="1. Student answer to question 1
+        <section class="card input-card">
+            <label for="student-submission">Student Submission</label>
+            <span class="hint">To grade a whole class, start each student with <b>Student ID:</b></span>
+            <textarea
+                id="student-submission"
+                placeholder="1. Student answer to question 1
 
 2. Student answer to question 2
 
@@ -82,65 +288,73 @@ Student ID: 9014551
 Student ID: 9020033
 1. ...
 2. ..."
-></textarea>
-
-<br>
-
-<button onclick="gradeAnswer()">Grade Answer</button>
-
-    <p id="message"></p>
-
-    <div id="results">
-        <h2>Grading Results</h2>
-
-        <p>
-            <strong>Total Score:</strong>
-            <span id="total-score"></span>
-        </p>
-
-        <p id="warning"></p>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Criterion</th>
-                    <th>Score</th>
-                    <th>Justification</th>
-                    <th>Evidence</th>
-                    <th>Gaps</th>
-                </tr>
-            </thead>
-            <tbody id="criteria-results"></tbody>
-        </table>
-
-        <h3>Feedback</h3>
-        <p id="feedback"></p>
-
-        <h3>Study Topics</h3>
-        <ul id="study-topics"></ul>
+            ></textarea>
+        </section>
     </div>
-<hr>
 
-<h2>Grade All Students</h2>
+    <div class="actions">
+        <button class="primary" onclick="gradeAnswer()">Grade Answer</button>
+        <button class="secondary" onclick="gradeAllStudents()">Grade All Students</button>
+        <p id="message"></p>
+    </div>
 
-<button onclick="gradeAllStudents()">Grade All Students</button>
-<button onclick="exportCSV()">Export CSV</button>
+    <section id="results" class="card" aria-label="Grading results">
+        <div class="summary">
+            <h2>Grading Results</h2>
+            <span class="summary-label">Total Score</span>
+            <span id="total-score"></span>
+            <p id="warning"></p>
+        </div>
 
-<table id="dashboard-table">
-    <thead>
-        <tr>
-            <th>Student ID</th>
-            <th>Total Score</th>
-            <th>Needs Review</th>
-        </tr>
-    </thead>
-    <tbody id="dashboard-body"></tbody>
-</table>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Criterion</th>
+                        <th>Score</th>
+                        <th>Justification</th>
+                        <th>Evidence</th>
+                        <th>Gaps</th>
+                    </tr>
+                </thead>
+                <tbody id="criteria-results"></tbody>
+            </table>
+        </div>
 
-<h3>Student Details</h3>
-<div id="student-details">
-    Click a student row to see details.
-</div>
+        <div class="details">
+            <div>
+                <h3>Feedback</h3>
+                <p id="feedback"></p>
+            </div>
+            <div>
+                <h3>Study Topics</h3>
+                <ul id="study-topics"></ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="card dash" aria-label="Class dashboard">
+        <div class="dash-head">
+            <h2 id="class">Class Dashboard</h2>
+            <button class="plain" onclick="exportCSV()">Export CSV</button>
+        </div>
+        <div class="table-wrap">
+            <table id="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Total Score</th>
+                        <th>Needs Review</th>
+                    </tr>
+                </thead>
+                <tbody id="dashboard-body"></tbody>
+            </table>
+        </div>
+        <div id="student-details">
+            Click a student row to see details.
+        </div>
+    </section>
+</main>
     <script>
 
         // Filled in by gradeAllStudents() with the real results from /grade-batch
