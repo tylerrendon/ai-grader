@@ -154,11 +154,18 @@ def grade_batch(req: GradeRequest):
     graded_at = datetime.now().isoformat()
     rows = []
     for student_id, submission in students.items():
-        results = grade_one_student(req.document, submission)
+        try:
+            results = grade_one_student(req.document, submission)
+        except HTTPException:
+            raise
+        except Exception:
+            results = []
 
         total = 0
         max_total = 0
         needs_review = False
+        if len(results) == 0:
+            needs_review = True
         for result in results:
             total = total + result["total_score"]
             max_total = max_total + result["max_score"]
