@@ -1,0 +1,202 @@
+{
+  "s06": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4
+      },
+      {
+        "id": "examples",
+        "score": 4
+      },
+      {
+        "id": "time_complexity",
+        "score": 4
+      },
+      {
+        "id": "python_implementation",
+        "score": 4
+      }
+    ]
+  },
+  "s07": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4
+      },
+      {
+        "id": "examples",
+        "score": 4
+      },
+      {
+        "id": "time_complexity",
+        "score": 4
+      },
+      {
+        "id": "python_implementation",
+        "score": 4
+      }
+    ]
+  },
+  "s08": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 0
+      },
+      {
+        "id": "examples",
+        "score": 0
+      },
+      {
+        "id": "time_complexity",
+        "score": 2
+      },
+      {
+        "id": "python_implementation",
+        "score": 0
+      }
+    ]
+  },
+  "s09": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4
+      },
+      {
+        "id": "examples",
+        "score": 4
+      },
+      {
+        "id": "time_complexity",
+        "score": 4
+      },
+      {
+        "id": "python_implementation",
+        "score": 4
+      }
+    ]
+  },
+  "s10": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 0
+      },
+      {
+        "id": "examples",
+        "score": 4
+      },
+      {
+        "id": "time_complexity",
+        "score": 0
+      },
+      {
+        "id": "python_implementation",
+        "score": 2
+      }
+    ]
+  },
+  "s11": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4
+      },
+      {
+        "id": "examples",
+        "score": 4
+      },
+      {
+        "id": "time_complexity",
+        "score": 2
+      },
+      {
+        "id": "python_implementation",
+        "score": 4
+      }
+    ]
+  },
+  "s12": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4
+      },
+      {
+        "id": "examples",
+        "score": 4
+      },
+      {
+        "id": "time_complexity",
+        "score": 2
+      },
+      {
+        "id": "python_implementation",
+        "score": 4
+      }
+    ]
+  },
+  "s13": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4
+      },
+      {
+        "id": "examples",
+        "score": 0
+      },
+      {
+        "id": "time_complexity",
+        "score": 4
+      },
+      {
+        "id": "python_implementation",
+        "score": 4
+      }
+    ]
+  },
+  "s14": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4
+      },
+      {
+        "id": "examples",
+        "score": 4
+      },
+      {
+        "id": "time_complexity",
+        "score": 0
+      },
+      {
+        "id": "python_implementation",
+        "score": 2
+      }
+    ]
+  },
+  "s15": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4
+      },
+      {
+        "id": "examples",
+        "score": 4
+      },
+      {
+        "id": "time_complexity",
+        "score": 4
+      },
+      {
+        "id": "python_implementation",
+        "score": 4
+      }
+    ]
+  }
+}

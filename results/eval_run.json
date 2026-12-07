@@ -1,0 +1,578 @@
+{
+  "s06": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4.0,
+        "evidence_quote": "A stack follows LIFO, meaning the last item added is the first item removed. ... A queue follows FIFO, meaning the first item added is the first item removed.",
+        "justification": "The answer correctly and clearly states that a stack is LIFO and a queue is FIFO.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": false
+      },
+      {
+        "id": "examples",
+        "score": 4.0,
+        "evidence_quote": "A real-world example is the undo feature in a text editor. ... A printer waiting line is an example.",
+        "justification": "Both provided examples appropriately illustrate common real-world uses of a stack and a queue.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": false
+      },
+      {
+        "id": "time_complexity",
+        "score": 4.0,
+        "evidence_quote": "These operations are O(1), with append being amortized O(1). ... Both deque operations are O(1).",
+        "justification": "The student correctly states the relevant O(1) complexities and notes that list append is amortized O(1).",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": false
+      },
+      {
+        "id": "python_implementation",
+        "score": 4.0,
+        "evidence_quote": "In Python, a stack can be made with a list. Use append() to add an item and pop() to remove the last item. ... In Python, use collections.deque, append() to add, and popleft() to remove.",
+        "justification": "The answer accurately describes using a list with append/pop for a stack and collections.deque with append/popleft for a queue.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": false
+      }
+    ],
+    "feedback": "Good concise answer: definitions, examples, time complexities, and Python implementations are all correct and clearly stated.",
+    "study_topics": [],
+    "total_score": 16.0,
+    "max_score": 16,
+    "needs_review": true
+  },
+  "s07": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4.0,
+        "evidence_quote": "A stack is like a pile of plates. The newest plate is removed first, so it uses LIFO. A queue is like people waiting in line and uses FIFO.",
+        "justification": "The answer correctly states that a stack is LIFO and a queue is FIFO with clear, appropriate analogies.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "examples",
+        "score": 4.0,
+        "evidence_quote": "A stack is like a pile of plates. The newest plate is removed first... A queue is like people waiting in line",
+        "justification": "Both real-world examples are valid and clearly map to the concepts of stack (pile of plates) and queue (people in line).",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": false
+      },
+      {
+        "id": "time_complexity",
+        "score": 2.0,
+        "evidence_quote": "The main operations are O(1).",
+        "justification": "The student correctly notes O(1) for main operations but does not specify which operations on which Python types or mention amortized behavior and specific deque operations.",
+        "gaps": [
+          "No mention that list.append is amortized O(1).",
+          "No explicit statement that list.pop() from the end is O(1).",
+          "No explicit mention that deque.append and deque.popleft are O(1)."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "python_implementation",
+        "score": 4.0,
+        "evidence_quote": "Python lists can be used for stacks with append and pop. A deque can be used for queues with append and popleft.",
+        "justification": "The student correctly identifies list.append()/pop() for stacks and collections.deque with append()/popleft() for queues.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      }
+    ],
+    "feedback": "Good concise answer: definitions, analogies, and Python implementations are all correct. To get full credit on complexity, be specific about which operations on which Python structures are O(1) and note that list.append is amortized O(1).",
+    "study_topics": [
+      {
+        "topic": "Amortized analysis for Python list operations",
+        "why": "You should state that list.append is amortized O(1) and understand why (resizing behavior) so complexity claims are precise.",
+        "resource": "textbook chapter on amortized analysis or Python docs: list implementation details"
+      },
+      {
+        "topic": "Python data structure complexities (list vs collections.deque)",
+        "why": "Knowing the specific complexities (list.pop() from end O(1), deque.append and deque.popleft O(1)) will let you give complete time-complexity answers.",
+        "resource": "Python docs: collections.deque and list"
+      }
+    ],
+    "total_score": 14.0,
+    "max_score": 16,
+    "needs_review": true
+  },
+  "s08": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 0.0,
+        "evidence_quote": "A stack uses FIFO because the first item put in is the first item taken out. A queue uses LIFO because the newest item is taken out first.",
+        "justification": "The student reversed the definitions: they described a stack as FIFO and a queue as LIFO, which is incorrect, so no points are awarded.",
+        "gaps": [
+          "Stack should be described as LIFO (last in, first out).",
+          "Queue should be described as FIFO (first in, first out)."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "examples",
+        "score": 0.0,
+        "evidence_quote": "",
+        "justification": "No real-world examples for stack or queue were provided in the answer, so no points can be given.",
+        "gaps": [
+          "No real-world example for a stack (e.g., undo in a text editor) was given.",
+          "No real-world example for a queue (e.g., printer job queue) was given."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "time_complexity",
+        "score": 2.0,
+        "evidence_quote": "Their operations are O(1).",
+        "justification": "The student states O(1) for operations, which is partially correct for some operations (e.g., push/pop at end of list), but they did not distinguish which operations or mention deque and amortized behavior, so partial credit is appropriate.",
+        "gaps": [
+          "Did not state that list append is amortized O(1) and list pop() from the end is O(1).",
+          "Did not mention deque operations (append and popleft) being O(1).",
+          "Did not note that using list.pop(0) for a queue is O(n)."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "python_implementation",
+        "score": 2.0,
+        "evidence_quote": "Both can be implemented with a Python list and pop().",
+        "justification": "The student correctly notes lists can implement a stack with pop() at the end, but suggesting both stack and queue should use a plain list/pop() without mentioning deque or popleft is incomplete/incorrect for an efficient queue, so partial credit is given.",
+        "gaps": [
+          "Did not explain using list.append() and list.pop() (end) for a stack explicitly.",
+          "Did not explain using collections.deque with append() and popleft() for an efficient queue, and suggested list.pop() for queues which can be inefficient if used at the front."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      }
+    ],
+    "feedback": "Your answer contains factual errors for the core definitions (stack vs queue) and omits real-world examples. You correctly noted O(1) in a general sense, but you need to explain which operations are O(1) and mention deque for efficient queues. Also clarify Python implementations: lists are fine for stacks (append/pop at end), while collections.deque is the recommended efficient queue (append/popleft).",
+    "study_topics": [
+      {
+        "topic": "Stacks vs Queues (LIFO vs FIFO)",
+        "why": "Correctly distinguishing LIFO and FIFO is essential to answer the main question about how elements are added/removed.",
+        "resource": "textbook chapter on stacks and queues"
+      },
+      {
+        "topic": "Python collections.deque",
+        "why": "deque supports O(1) append and popleft, which is the efficient way to implement queues in Python.",
+        "resource": "Python docs: collections.deque"
+      },
+      {
+        "topic": "Python list time complexities (append, pop, pop(0))",
+        "why": "Understanding which list operations are O(1) versus O(n) explains why lists are good for stacks but not for queues using pop(0).",
+        "resource": "reference on Python list operations and amortized complexity"
+      }
+    ],
+    "total_score": 4.0,
+    "max_score": 16,
+    "needs_review": false
+  },
+  "s09": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4.0,
+        "evidence_quote": "A stack stores items in order and removes them from the top. A queue stores items in order and removes them from the front.",
+        "justification": "The answer correctly describes the removal order for both structures (stack: last-in removed from the top; queue: first-in removed from the front), which corresponds to LIFO and FIFO behavior.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "examples",
+        "score": 4.0,
+        "evidence_quote": "For example, a browser back button can use a stack and a line of customers can use a queue.",
+        "justification": "Both provided examples appropriately match the data structures: undo/back uses a stack and a customer line is a queue.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "time_complexity",
+        "score": 4.0,
+        "evidence_quote": "The operations are constant time, or O(1).",
+        "justification": "The student states the operations are O(1), which aligns with the expected complexities for list append/pop (end) and deque append/popleft as required by the rubric.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "python_implementation",
+        "score": 4.0,
+        "evidence_quote": "In Python, a stack can use [] with append() and pop(). A queue can use deque with append() and popleft().",
+        "justification": "The student correctly names the Python containers and the exact methods for pushing/popping a stack and enqueuing/dequeuing with collections.deque.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      }
+    ],
+    "feedback": "Good concise answer: definitions, examples, complexities, and Python implementations are all correct and clearly stated.",
+    "study_topics": [],
+    "total_score": 16.0,
+    "max_score": 16,
+    "needs_review": false
+  },
+  "s10": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 0.0,
+        "evidence_quote": "A stack adds items at the beginning and removes items at the beginning. A queue adds items at the end and removes items at the end.",
+        "justification": "The student gave incorrect behaviors for both structures (queue removal is wrong and stack description is misleading), so no points are awarded.",
+        "gaps": [
+          "Did not state LIFO (last-in, first-out) correctly for a stack (stack should remove the most recently added item).",
+          "Did not state FIFO (first-in, first-out) correctly for a queue (queue should remove the earliest added item / from the front)."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "examples",
+        "score": 4.0,
+        "evidence_quote": "A stack could be used for undo, and a queue could be used for printer jobs.",
+        "justification": "Both provided examples are valid and fitting: undo for stacks and printer jobs for queues.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "time_complexity",
+        "score": 0.0,
+        "evidence_quote": "These operations take O(n).",
+        "justification": "The student stated O(n) for the operations, which is incorrect compared to the expected O(1) behavior, so no points are given.",
+        "gaps": [
+          "Stated that append/pop operations take O(n) instead of O(1) (amortized O(1) for list append and O(1) pop from end; deque append and popleft are O(1))."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "python_implementation",
+        "score": 2.0,
+        "evidence_quote": "Python lists can implement both using append and pop.",
+        "justification": "The student correctly identified list.append/pop for a stack but incorrectly implied the same is correct for an efficient queue implementation, so partial credit is appropriate.",
+        "gaps": [
+          "Did not mention collections.deque or explain that deque.append and deque.popleft are the recommended O(1) queue operations.",
+          "Implied lists are suitable for efficient queues without noting that popping from the front of a list is O(n)."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      }
+    ],
+    "feedback": "You gave correct real-world examples but your core definitions and complexity claims are incorrect. Review the precise LIFO vs FIFO behaviors and the usual Python choices (list for stack, deque for queue) along with their time complexities.",
+    "study_topics": [
+      {
+        "topic": "LIFO vs FIFO (Stacks vs Queues)",
+        "why": "Understanding which end items are removed from is central to correctly defining stacks (LIFO) and queues (FIFO), which was incorrect in the answer.",
+        "resource": "textbook chapter on stacks and queues"
+      },
+      {
+        "topic": "Python collections.deque for queues",
+        "why": "deque provides O(1) append and popleft for efficient queue behavior, which the answer omitted.",
+        "resource": "Python docs: collections.deque"
+      },
+      {
+        "topic": "Time complexity of Python list operations (amortized analysis)",
+        "why": "Lists have amortized O(1) append and O(1) pop() from the end, while pop(0) is O(n); this distinction explains why the student's O(n) claim was incorrect.",
+        "resource": "Python docs: list"
+      }
+    ],
+    "total_score": 6.0,
+    "max_score": 16,
+    "needs_review": false
+  },
+  "s11": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4.0,
+        "evidence_quote": "A stack is LIFO, so the last item inserted comes out first. A queue is FIFO, so the first item inserted comes out first.",
+        "justification": "The answer correctly and clearly states LIFO for stacks and FIFO for queues.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "examples",
+        "score": 4.0,
+        "evidence_quote": "An undo system is a stack example, and a customer service line is a queue example.",
+        "justification": "Both real-world examples are appropriate and clearly map to stack (undo) and queue (service line) behaviors.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "time_complexity",
+        "score": 2.0,
+        "evidence_quote": "For queues, collections.deque is better because append() and popleft() are O(1).",
+        "justification": "The student correctly gave O(1) for deque operations but did not state the time complexities for Python list append() and pop() (amortized O(1) and O(1) respectively), so only partial credit is warranted.",
+        "gaps": [
+          "Does not state that list.append() is amortized O(1) and that list.pop() from the end is O(1)."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "python_implementation",
+        "score": 4.0,
+        "evidence_quote": "Python lists work well for stacks using append() and pop(). For queues, collections.deque is better because append() and popleft() are O(1).",
+        "justification": "The student correctly describes using list.append()/pop() for a stack and collections.deque with append()/popleft() for a queue.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      }
+    ],
+    "feedback": "Good answer: definitions, examples, and Python implementations are correct and concise. To get full marks on complexity, explicitly mention the time complexities for Python lists (append is amortized O(1), pop from the end is O(1)).",
+    "study_topics": [
+      {
+        "topic": "Python list time complexities",
+        "why": "The answer omitted explicit complexities for list.append() and list.pop() (end); knowing these justifies using lists for stacks.",
+        "resource": "Python docs: list methods (append, pop) and performance discussion"
+      },
+      {
+        "topic": "collections.deque performance",
+        "why": "Understanding why deque.append() and deque.popleft() are O(1) helps explain why deque is preferred for queues.",
+        "resource": "Python docs: collections.deque"
+      }
+    ],
+    "total_score": 14.0,
+    "max_score": 16,
+    "needs_review": false
+  },
+  "s12": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4.0,
+        "evidence_quote": "A stack removes the most recently added element, while a queue removes the oldest element.",
+        "justification": "The student correctly states that a stack removes the most recently added element (LIFO) and a queue removes the oldest (FIFO).",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "examples",
+        "score": 4.0,
+        "evidence_quote": "A stack is useful for function calls or undo operations. A queue is useful for tasks waiting for a printer.",
+        "justification": "Both examples are valid and fitting: function calls/undo for a stack and printer jobs for a queue.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "time_complexity",
+        "score": 2.0,
+        "evidence_quote": "I think both are O(1), but I am not sure about the exact Python details.",
+        "justification": "The student correctly suggests O(1) for operations in general but did not state the specific Python details (e.g., list append amortized O(1), list pop from end O(1), deque append and popleft O(1)).",
+        "gaps": [
+          "Did not state that Python list append is amortized O(1).",
+          "Did not state that Python list pop() from the end is O(1).",
+          "Did not state that collections.deque append and popleft are O(1)."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "python_implementation",
+        "score": 4.0,
+        "evidence_quote": "A stack can use a list with append and pop. A queue can use deque with append and popleft.",
+        "justification": "The student correctly identifies using a list with append()/pop() for a stack and collections.deque with append()/popleft() for a queue.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      }
+    ],
+    "feedback": "Good answer: definitions, examples, and Python implementations are correct and concise. To get full marks on time complexity, state the specific Python behaviors (list append is amortized O(1); list pop() from the end is O(1); deque append and popleft are O(1)).",
+    "study_topics": [
+      {
+        "topic": "Python list time complexity",
+        "why": "Understanding that list.append() is amortized O(1) and list.pop() from the end is O(1) explains why lists are suitable for stack implementations.",
+        "resource": "Python docs: list"
+      },
+      {
+        "topic": "collections.deque operations and complexity",
+        "why": "Deque provides O(1) append and popleft operations, which makes it the recommended structure for queues in Python.",
+        "resource": "Python docs: collections.deque"
+      }
+    ],
+    "total_score": 14.0,
+    "max_score": 16,
+    "needs_review": false
+  },
+  "s13": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4.0,
+        "evidence_quote": "A stack has a top, and elements are pushed onto and popped from the top. It follows last in first out. A queue has a back and a front. Elements are added at the back and removed from the front, so it follows first in first out.",
+        "justification": "The answer correctly and clearly states that a stack is LIFO and a queue is FIFO and describes where elements are added and removed.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "examples",
+        "score": 0.0,
+        "evidence_quote": "\"\"",
+        "justification": "No real-world examples for either a stack or a queue are provided in the answer.",
+        "gaps": [
+          "No real-world example given for a stack (e.g., undo in an editor).",
+          "No real-world example given for a queue (e.g., print job queue)."
+        ],
+        "max_points": 4,
+        "evidence_found": false
+      },
+      {
+        "id": "time_complexity",
+        "score": 4.0,
+        "evidence_quote": "These operations are O(1).",
+        "justification": "The student states that the described operations (append/pop for stack, append/popleft for queue) are O(1), which matches the expected complexities for the given implementations.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "python_implementation",
+        "score": 4.0,
+        "evidence_quote": "Python code can use stack = [] and queue = deque(). The stack uses append and pop, while the queue uses append and popleft.",
+        "justification": "Both Python implementations are correctly identified and the add/remove operations for each are correctly described.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      }
+    ],
+    "feedback": "Good concise answer: definitions, Python containers, operations, and complexity are correct. To earn full credit you should add one clear real-world example for a stack and one for a queue.",
+    "study_topics": [
+      {
+        "topic": "Common stack uses (e.g., undo operations, call stacks)",
+        "why": "Understanding typical applications helps you demonstrate concrete real-world examples for stacks.",
+        "resource": "Textbook chapter on stacks and recursion or lecture notes on call stacks"
+      },
+      {
+        "topic": "Common queue uses (e.g., print/job scheduling, breadth-first search)",
+        "why": "Knowing common queue applications lets you give clear, fitting examples for queues.",
+        "resource": "Textbook chapter on queues and scheduling or notes on BFS and job queues"
+      }
+    ],
+    "total_score": 12.0,
+    "max_score": 16,
+    "needs_review": true
+  },
+  "s14": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4.0,
+        "evidence_quote": "In a stack, the newest item leaves first. In a queue, the oldest item leaves first.",
+        "justification": "The answer clearly states LIFO for stacks and FIFO for queues, matching the rubric's required definitions.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "examples",
+        "score": 4.0,
+        "evidence_quote": "A stack could represent undo history and a queue could represent people waiting in line.",
+        "justification": "Both examples are valid and appropriately illustrate typical real-world uses of a stack and a queue.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "time_complexity",
+        "score": 0.0,
+        "evidence_quote": "",
+        "justification": "The answer does not state any Big O time complexities for the operations, so no credit can be given.",
+        "gaps": [
+          "No time complexity (Big O) for append(), pop(), or queue operations is provided."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "python_implementation",
+        "score": 0.0,
+        "evidence_quote": "For Python, I would use a list for the stack and a list for the queue. I would call append to add and pop to remove.",
+        "justification": "The student correctly describes list use for a stack but incorrectly/insufficiently describes a queue implementation (using list.pop for a FIFO queue is not correct or is incomplete), so this does not meet the rubric's requirement of explaining both implementations correctly.",
+        "gaps": [
+          "Describes using a list for a queue with append() and pop() without explaining how FIFO removal is achieved or the performance implications.",
+          "Does not mention collections.deque or popleft() as the correct efficient queue implementation in Python."
+        ],
+        "max_points": 4,
+        "evidence_found": true
+      }
+    ],
+    "feedback": "Good clear definitions and appropriate real-world examples. Missing are the time complexities for operations and a correct/efficient Python queue implementation (collections.deque and popleft()). Include Big O notes and the deque-based queue next time.",
+    "study_topics": [
+      {
+        "topic": "Time complexity of list operations",
+        "why": "You need to state Big O for append, pop (end), and operations like pop(0); knowing which are O(1) vs O(n) is required for this question.",
+        "resource": "Python docs: list operations and amortized analysis (search 'list append amortized O(1)' or 'list.pop(0) complexity')"
+      },
+      {
+        "topic": "collections.deque for queues",
+        "why": "deque provides O(1) append and popleft for an efficient FIFO queue, which is the recommended Python implementation.",
+        "resource": "Python docs: collections.deque"
+      }
+    ],
+    "total_score": 8.0,
+    "max_score": 16,
+    "needs_review": false
+  },
+  "s15": {
+    "criteria": [
+      {
+        "id": "definitions",
+        "score": 4.0,
+        "evidence_quote": "A stack is LIFO, like a stack of books where the last book placed on top is removed first. A queue is FIFO, like a line at a store where the first person in line is served first.",
+        "justification": "The answer correctly and clearly states that a stack is LIFO and a queue is FIFO, with appropriate analogies.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "examples",
+        "score": 4.0,
+        "evidence_quote": "like a stack of books where the last book placed on top is removed first. A queue is FIFO, like a line at a store where the first person in line is served first.",
+        "justification": "Provides valid, fitting real-world examples for both a stack (books) and a queue (store line).",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "time_complexity",
+        "score": 4.0,
+        "evidence_quote": "In Python, use a list for a stack: append() adds and pop() removes from the end, both O(1). For a queue, use collections.deque: append() adds at the back and popleft() removes from the front in O(1).",
+        "justification": "States the correct O(1) complexities for list append/pop (stack) and deque append/popleft (queue), matching the rubric requirements.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      },
+      {
+        "id": "python_implementation",
+        "score": 4.0,
+        "evidence_quote": "In Python, use a list for a stack: append() adds and pop() removes from the end, both O(1). For a queue, use collections.deque: append() adds at the back and popleft() removes from the front in O(1).",
+        "justification": "Correctly describes using a list with append()/pop() for a stack and collections.deque with append()/popleft() for a queue.",
+        "gaps": [],
+        "max_points": 4,
+        "evidence_found": true
+      }
+    ],
+    "feedback": "Good job \u2014 the answer correctly defines stacks and queues, gives clear real-world examples, states the appropriate time complexities, and explains the Python implementations succinctly.",
+    "study_topics": [],
+    "total_score": 16.0,
+    "max_score": 16,
+    "needs_review": false
+  }
+}

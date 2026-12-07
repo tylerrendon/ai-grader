@@ -29,6 +29,10 @@ Rules:
    based only on their gaps. For each, name the topic, say why it matters for this question,
    and suggest a kind of resource (e.g. "Python docs: collections.deque", "textbook chapter
    on stacks and queues"). Do NOT invent URLs. Use an empty list if the answer got full marks.
+8. Give a middle point level only when the answer contains part of what the top level
+   asks for. If the answer has nothing for a criterion, the score is 0, even if the rest
+   of the answer is strong. Your score must agree with your justification: if you write
+   that something is missing, do not give points for it.
 Reply with ONLY this JSON:
 {"criteria": [{"id": str, "score": number, "evidence_quote": str, "justification": str,
                "gaps": [str]}],
