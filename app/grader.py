@@ -64,8 +64,18 @@ def grade(assignment: dict, answer: str) -> dict:
     for c in result["criteria"]:
         c["max_points"] = max_points.get(c["id"], 0)
         c["score"] = min(max(float(c["score"]), 0), c["max_points"])  # keep score in range
-        c["evidence_found"] = squash(c.get("evidence_quote", "")) in squash(answer)
+        quote = squash(c.get("evidence_quote", ""))
+        # An empty quote only counts as "found" when no points were given
+        c["evidence_found"] = quote in squash(answer) and (quote != "" or c["score"] == 0)
         c["gaps"] = [] if c["score"] == c["max_points"] else c.get("gaps", [])
+
+    # If the AI left out a rubric criterion, add it with 0 points and flag it for review
+    returned = {c["id"] for c in result["criteria"]}
+    for cid, mx in max_points.items():
+        if cid not in returned:
+            result["criteria"].append({"id": cid, "score": 0, "max_points": mx,
+                                       "evidence_quote": "", "evidence_found": False, "gaps": [],
+                                       "justification": "The grader did not return a score for this criterion."})
 
     result["total_score"] = sum(c["score"] for c in result["criteria"])
     result["max_score"] = assignment["rubric"]["total_points"]
